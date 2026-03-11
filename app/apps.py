@@ -1,3 +1,4 @@
+# Proyecto: API Farmacia
 from django.apps import AppConfig
 
 

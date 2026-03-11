@@ -1,3 +1,4 @@
+# Proyecto: API Farmacia
 """
 ASGI config for api_farmacia project.
 

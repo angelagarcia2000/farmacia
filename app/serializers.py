@@ -1,3 +1,4 @@
+# Proyecto: API Farmacia
 from rest_framework import serializers
 from django.contrib.auth.models import User
 from .models import Product, Cart
@@ -8,16 +9,18 @@ from .models import Product, Cart
 # =====================================================
 
 class RegisterSerializer(serializers.ModelSerializer):
+    email = serializers.EmailField()
     password = serializers.CharField(write_only=True)
 
     class Meta:
         model = User
-        fields = ['username', 'email', 'password']
+        fields = ['email', 'password']
 
     def create(self, validated_data):
+        email = validated_data['email']
         user = User.objects.create_user(
-            username=validated_data['username'],
-            email=validated_data.get('email'),
+            username=email,
+            email=email,
             password=validated_data['password']
         )
         return user

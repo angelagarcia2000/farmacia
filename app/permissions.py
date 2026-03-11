@@ -1,3 +1,4 @@
+# Proyecto: API Farmacia
 from rest_framework.permissions import BasePermission
 
 class IsAdminRole(BasePermission):

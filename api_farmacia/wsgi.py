@@ -1,3 +1,4 @@
+# Proyecto: API Farmacia
 """
 WSGI config for api_farmacia project.
 

@@ -1,3 +1,4 @@
+# Proyecto: API Farmacia
 from rest_framework import generics, permissions
 from django.contrib.auth.models import User
 from rest_framework.response import Response
@@ -22,11 +23,11 @@ class LoginView(APIView):
     permission_classes = [permissions.AllowAny]
 
     def post(self, request):
-        username = request.data.get('username')
+        email = request.data.get('email')
         password = request.data.get('password')
 
         try:
-            user = User.objects.get(username=username)
+            user = User.objects.get(email=email)
             if not user.check_password(password):
                 return Response({'error': 'Credenciales inválidas'}, status=400)
 
